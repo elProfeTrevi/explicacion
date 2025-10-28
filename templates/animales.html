@@ -1,0 +1,106 @@
+{%extends "base.html"%}
+
+{% block titulo %}Animales Exóticos del Mundo{%endblock%} 
+{%block titulo2 %} 
+    <div class="p-5 text-center bg-dark text-white mb-5 rounded-bottom-4 shadow-lg">
+        <h1 class="display-4 fw-light">Descubriendo Animales Exóticos</h1>
+        <p class="lead">Una mirada a las especies más fascinantes de la Tierra, el cielo y el agua.</p>
+    </div>
+{%endblock%}
+
+{%block contenido %}
+    <section id="terrestres" class="mb-5 py-4">
+            <h2 class="text-center text-dark mb-4 border-bottom border-primary pb-2">Animales Terrestres</h2>
+            <div class="row row-cols-1 row-cols-md-2 g-4">
+
+                <!-- Tigre de Bengala -->
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 rounded-4">
+                        <img src="{{ url_for("static", filename="img/tigre1.jpg") }}" class="card-img-top rounded-top-4" alt="Tigre de Bengala" onerror="this.onerror=null;this.src='https://placehold.co/600x400/dc3545/ffffff?text=Tigre+de+Bengala';">
+                        <div class="card-body">
+                            <h5 class="card-title text-danger fw-bold">1. Tigre de Bengala</h5>
+                            <p class="card-text">
+                                <span class="fw-semibold">Descripción:</span> El Tigre de Bengala es la subespecie de tigre más numerosa y el segundo felino más grande del mundo. Es un depredador apex conocido por sus distintivas rayas negras sobre un pelaje naranja o blanco.
+                            </p>
+                            <p class="card-text">
+                                <span class="fw-semibold">Características:</span>
+                                <ul>
+                                    <li>Peso: Hasta 220 kg.</li>
+                                    <li>Hábito: Solitario y territorial.</li>
+                                    <li>Dieta: Carnívoro, cazando principalmente ungulados grandes.</li>
+                                    <li>Estado: En peligro de extinción.</li>
+                                </ul>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ajolote Mexicano -->
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 rounded-4">
+                        <iframe class="embed-responsive-item card-img-top rounded-top-4" width="100%" height="400" src="https://www.youtube.com/embed/OKUJ0ujckyg?si=WTtHK_0hZ4PHglcn" title="Ajolote Mexicano (Placeholder Video)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        <div class="card-body">
+                            <h5 class="card-title text-danger fw-bold">2. Ajolote Mexicano</h5>
+                            <p class="card-text">
+                                <span class="fw-semibold">Descripción:</span> Anfibio endémico de México (originario de los lagos cercanos a la Ciudad de México). Es famoso por su apariencia "sonriente" y su capacidad única de neotenia, manteniendo características larvales toda su vida.
+                            </p>
+                            <p class="card-text">
+                                <span class="fw-semibold">Características:</span>
+                                <ul>
+                                    <li>Regeneración: Capaz de regenerar extremidades y partes del cerebro.</li>
+                                    <li>Hábitat: Especies de agua dulce.</li>
+                                    <li>Dieta: Pequeños gusanos, insectos y peces.</li>
+                                    <li>Curiosidad: Se le llama "monstruo de agua".</li>
+                                </ul>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panda Gigante -->
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 rounded-4">
+                        <img src="{{ url_for("static", filename="img/panda.jpg") }}" class="card-img-top rounded-top-4" alt="Panda Gigante" onerror="this.onerror=null;this.src='https://placehold.co/600x400/dc3545/ffffff?text=Panda+Gigante';">
+                        <div class="card-body">
+                            <h5 class="card-title text-danger fw-bold">3. Panda Gigante</h5>
+                            <p class="card-text">
+                                <span class="fw-semibold">Descripción:</span> Un oso nativo de China, fácilmente reconocido por sus grandes manchas negras alrededor de los ojos, orejas y a lo largo de su cuerpo. Su dieta es casi exclusivamente bambú.
+                            </p>
+                            <p class="card-text">
+                                <span class="fw-semibold">Características:</span>
+                                <ul>
+                                    <li>Dieta Principal: 99% bambú.</li>
+                                    <li>Peso: Hasta 150 kg.</li>
+                                    <li>Hábito: Tímido, solitario y terrestre.</li>
+                                    <li>Adaptación: Posee un "sexto dedo" para manipular el bambú.</li>
+                                </ul>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Camaleón Panthera -->
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 rounded-4">
+                        <img src="{{ url_for("static", filename="img/panda.jpg") }}" class="card-img-top rounded-top-4" alt="Camaleón Panthera" onerror="this.onerror=null;this.src='https://placehold.co/600x400/dc3545/ffffff?text=Camaleon+Panthera';">
+                        <div class="card-body">
+                            <h5 class="card-title text-danger fw-bold">4. Camaleón Panthera</h5>
+                            <p class="card-text">
+                                <span class="fw-semibold">Descripción:</span> Especie de camaleón originaria de Madagascar. Sus machos exhiben una gama de colores extremadamente vivos que cambian según su estado de ánimo, la temperatura y la luz.
+                            </p>
+                            <p class="card-text">
+                                <span class="fw-semibold">Características:</span>
+                                <ul>
+                                    <li>Visión: Ojos que se mueven independientemente.</li>
+                                    <li>Lengua: Tan larga como su cuerpo.</li>
+                                    <li>Color: El cambio de color es más por comunicación que por camuflaje.</li>
+                                    <li>Hábito: Arbóreo (vive en árboles).</li>
+                                </ul>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+    </section>
+{%endblock%}

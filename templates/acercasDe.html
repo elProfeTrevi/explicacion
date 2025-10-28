@@ -1,0 +1,99 @@
+{%extends "base.html"%}
+
+{% block titulo %}Acerca de...{%endblock%} 
+{%block titulo2 %} 
+    <div class="p-5 text-center bg-dark text-white mb-5 rounded-bottom-4 shadow-lg">
+        <h1 class="display-4 fw-bold"><i class="bi bi-info-circle-fill me-2"></i> Acerca de Nosotros</h1>
+        <p class="lead">Conoce la misión, el equipo y la información de contacto de CelProfeTrevi.</p>
+    </div>
+{%endblock%}
+
+{%block contenido %}
+<div class="container my-5">
+        <div class="row g-4">
+            
+            <!-- TARJETA 1: Descripción y Misión -->
+            <div class="col-lg-12">
+                <div class="card shadow-lg rounded-4 border-start border-5 border-acento">
+                    <div class="card-body p-5">
+                        <h2 class="card-title fw-bold color-acento mb-3">Nuestra Misión</h2>
+                        <p class="lead">elProfeTrevi es la plataforma líder dedicada a conectar a entusiastas y coleccionistas de todo el mundo.</p>
+                        <p>Nuestro objetivo es crear un espacio digital seguro y vibrante donde los usuarios puedan registrar, compartir y explorar colecciones únicas, desde arte digital y sellos raros hasta autos clásicos y memorabilia deportiva.</p>
+                        <p class="mb-0 fst-italic">"Conectando la pasión por coleccionar, un perfil a la vez."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA 2: Información de Contacto -->
+            <div class="col-lg-6">
+                <div class="card shadow-lg rounded-4 h-100 card-shadow-hover">
+                    <div class="card-body p-4">
+                        <h3 class="fw-bold text-dark mb-4"><i class="bi bi-envelope-fill me-2 color-acento"></i> Contacto y Soporte</h3>
+                        
+                        <ul class="list-group list-group-flush">
+                            <!-- Email -->
+                            <li class="list-group-item d-flex align-items-center">
+                                <i class="bi bi-at fs-4 me-3 color-acento"></i>
+                                <div>
+                                    <small class="text-secondary d-block">Correo Electrónico</small>
+                                    <a href="mailto:soporte@elprofetrevi.com" class="text-decoration-none fw-semibold text-dark">soporte@coleccionesglobales.com</a>
+                                </div>
+                            </li>
+                            <!-- Teléfono -->
+                            <li class="list-group-item d-flex align-items-center">
+                                <i class="bi bi-telephone-fill fs-4 me-3 color-acento"></i>
+                                <div>
+                                    <small class="text-secondary d-block">Línea de Soporte</small>
+                                    <span class="fw-semibold">(+52) 55 1234 5678</span>
+                                </div>
+                            </li>
+                            <!-- Dirección (Mock) -->
+                            <li class="list-group-item d-flex align-items-center">
+                                <i class="bi bi-geo-alt-fill fs-4 me-3 color-acento"></i>
+                                <div>
+                                    <small class="text-secondary d-block">Oficinas Centrales</small>
+                                    <span class="fw-semibold">Av. Coleccionistas #101, Ciudad MX</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA 3: Información Técnica y Versión -->
+            <div class="col-lg-6">
+                <div class="card shadow-lg rounded-4 h-100 card-shadow-hover">
+                    <div class="card-body p-4">
+                        <h3 class="fw-bold text-dark mb-4"><i class="bi bi-cpu-fill me-2 color-acento"></i> Datos Técnicos</h3>
+
+                        <dl class="row mb-0">
+                            <dt class="col-sm-4 text-secondary">Versión Actual</dt>
+                            <dd class="col-sm-8 fw-semibold">1.2.0-beta</dd>
+
+                            <dt class="col-sm-4 text-secondary">Última Actualización</dt>
+                            <dd class="col-sm-8 fw-semibold">Octubre 2025</dd>
+                            
+                            <dt class="col-sm-4 text-secondary">Tecnologías Base</dt>
+                            <dd class="col-sm-8 fw-semibold">HTML5, Bootstrap 5, Python, Flask</dd>
+                            
+                            <dt class="col-sm-4 text-secondary">Derechos</dt>
+                            <dd class="col-sm-8 fw-semibold">Licencia MIT (Demo)</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA 4: Datos del Desarrollador (Para fines del curso) -->
+            <div class="col-lg-12 mt-4">
+                 <div class="card shadow-lg rounded-4 border-acento border-2 bg-acento text-dark">
+                    <div class="card-body p-4 text-center">
+                        <h3 class="fw-bold mb-3"><i class="bi bi-code-square me-2"></i> Desarrollado por el Equipo</h3>
+                        <p class="mb-1">Este proyecto fue creado con fines educativos y de demostración.</p>
+                        <p class="mb-0 fw-light">**Desarrolladores:** [Nombre del Alumno/Equipo] - **Asesor:** Profe Trevi</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+{%endblock%}

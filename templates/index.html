@@ -1,0 +1,32 @@
+{%extends "base.html"%}
+
+{% block titulo %}Inicio{%endblock%} 
+{%block titulo2 %} 
+    <div class="p-5 text-center bg-dark text-white mb-5 rounded-bottom-4 shadow-lg">
+        <h1 class="display-2 fw-bolder mb-4">Atlas de Curiosidades Globales</h1>
+            <p class="lead mb-5">
+                Bienvenido a nuestro portal de conocimiento. Aquí puedes sumergirte en las tres grandes facetas de la historia humana y natural: la majestuosidad de la fauna, la ingeniería de los autos clásicos y la grandiosidad de las estructuras antiguas y modernas.
+            </p>
+    </div>
+{%endblock%}
+
+{%block contenido %} 
+  <section id="sobre" class="container my-5 py-5">
+        <div class="row align-items-center bg-white p-4 p-md-5 rounded-4 shadow">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h3 class="display-6 fw-bold text-dark mb-4 border-bottom pb-2">¿Por qué un Atlas de Curiosidades?</h3>
+                <p class="lead text-muted">
+                    Este proyecto nace de la necesidad de **conectar el aprendizaje con el mundo real** y las diversas áreas del conocimiento. Cada sección es una mini-colección de datos e hitos diseñados para inspirar la curiosidad.
+                </p>
+                <p class="text-secondary">
+                    Exploramos la **Biodiversidad** (Fauna Exótica) como un desafío de la biología, la **Ingeniería Mecánica** (Autos Antiguos) como un legado de la innovación industrial, y la **Arquitectura Civil** (Maravillas) como una muestra de la historia y el arte. Es un recurso multidisciplinario, perfecto para el estudiante de programación que busca temas robustos para practicar el desarrollo web.
+                </p>
+                <a href="#temas" class="btn btn-dark rounded-pill mt-3 px-4 shadow-sm">Ver las Colecciones</a>
+            </div>
+            <div class="col-lg-6 text-center">
+                <!-- Placeholder para interés visual -->
+                <img src="https://placehold.co/500x300/212529/ffffff?text=Inspiracion+y+Conocimiento" class="img-fluid rounded-4 shadow-lg" alt="Ilustración de Inspiración y Conocimiento">
+            </div>
+        </div>
+    </section>
+{%endblock  %}

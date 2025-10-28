@@ -1,0 +1,57 @@
+{%extends "base.html"%}
+
+{% block titulo %}Las 7 Maravillas del Mundo Antiguo{%endblock%} 
+{%block titulo2 %} 
+    <div class="p-5 text-center bg-dark text-white mb-5 rounded-bottom-4 shadow-lg">
+        <h1 class="display-4 fw-light">Leyendas del Motor: Autos Antiguos</h1>
+        <p class="lead">Máquinas que definieron una era de velocidad, lujo e ingeniería.</p>
+    </div>
+{%endblock%}
+
+{%block contenido %}
+    <div class="container">
+        <h2 class="text-center mb-5 color-autos border-bottom border-secondary pb-2">Clásicos Inolvidables</h2>
+        
+        <div class="row g-4">
+            <!-- Tarjeta 1: Ford Modelo T -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 bg-white text-dark shadow-sm rounded-4">
+                    <img src="{{url_for("static", filename = "img/carro1.jpg")}}" class="card-img-top rounded-top-4" alt="Ford Modelo T">
+                    <div class="card-body">
+                        <h5 class="card-title color-autos fw-bold">1. Ford Modelo T (1908-1927)</h5>
+                        <p class="card-text">
+                            <span class="fw-semibold">Impacto:</span> Es el vehículo que puso al mundo sobre ruedas. Fue el primer coche producido en masa en una línea de ensamblaje móvil, haciéndolo asequible para el trabajador promedio.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Tarjeta 2: Mercedes-Benz 300 SL "Gullwing" -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 bg-white text-dark shadow-sm rounded-4">
+                    <img src="{{url_for("static", filename = "img/carro2.jpg")}}" class="card-img-top rounded-top-4" alt="Mercedes-Benz 300 SL">
+                    <div class="card-body">
+                        <h5 class="card-title color-autos fw-bold">2. Mercedes-Benz 300 SL (1954-1963)</h5>
+                        <p class="card-text">
+                            <span class="fw-semibold">Innovación:</span> Famoso por sus icónicas "puertas de ala de gaviota". Fue el primer automóvil de producción en serie en usar inyección directa de combustible.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+             <!-- Tarjeta 3: Ferrari 250 GTO -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 bg-white text-dark shadow-sm rounded-4">
+                    <img src="{{url_for("static", filename = "img/carro3.jpg")}}" class="card-img-top rounded-top-4" alt="Ferrari 250 GTO">
+                    <div class="card-body">
+                        <h5 class="card-title color-autos fw-bold">3. Ferrari 250 GTO (1962-1964)</h5>
+                        <p class="card-text">
+                            <span class="fw-semibold">Legado:</span> Considerado una obra maestra de la ingeniería y el diseño automotriz. Es uno de los autos más caros y codiciados en las subastas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{%endblock%}

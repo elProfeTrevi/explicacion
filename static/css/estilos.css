@@ -1,0 +1,26 @@
+/* Color de acento unificado para la acción (Azul Marino Profundo) */
+ .color-acento { color: #1C4587; } 
+ .btn-acento {
+     background-color: #1C4587;
+    border-color: #1C4587;
+    transition: background-color 0.3s;
+}
+.btn-acento:hover {
+    background-color: #133061; 
+    border-color: #133061;
+    color: white;
+}
+.form-check-input:checked {
+    background-color: #1C4587;
+    border-color: #1C4587;
+}
+.card-header-acento {
+    background-color: #f8f9fa; /* Gris muy claro para la cabecera del formulario */
+    border-bottom: 2px solid #1C4587;
+}
+.card-shadow-hover:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    transform: translateY(-3px);
+    transition: all 0.3s ease;
+}
+.border-acento { border-color: #1C4587 !important; }

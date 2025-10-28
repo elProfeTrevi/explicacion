@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es-mx">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}{%endblock%}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{url_for("static", filename="css/estilos.css")}}">
+</head>
+
+<body class = "bg-light">
+    <main class="container">
+        <header>
+            <nav class="navbar navbar-expand-lg bg-body-tertiary">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="/">Menú</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="/">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/animales">Animales Exóticos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/vehiculos">Vehiculos Antiguos</a>
+                            </li>
+            <li class="nav-item">
+                                <a class="nav-link" href="/maravillas">Maravillas del Mundo</a>
+                            </li>
+                            {%if not session.get("logueado") %}
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/registro">Registrate</a>
+                                </li>
+                            {%endif%}
+                            <li class="nav-item">
+                                <a class="nav-link" href="/acercas">Acerca de...</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/login">
+                                    {%if not session.get("logueado") %}
+                                        Iniciar Session 
+                                    {% else%} 
+                                        Cerrar Session 
+                                    {%endif%}
+                                </a>                          
+                            </li>
+                        </ul>
+                    </div>
+                    {%if session.get("logueado") %}
+                        <div>
+                            <p>Bienvenido {{session.get("usuario")}}</p>
+                        </div>
+                    {%endif%}
+                </div>
+            </nav>
+            {%block titulo2 %}{%endblock%}
+        </header>
+        <section>
+            {%block contenido %}{%endblock%}
+        </section>
+        <footer class = "text-center py-4 mt-5">
+            <h6>&copy; 2024 Proyecto de Colecciones Globales. Diseñado para la clase de programación.</h6>
+        </footer>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

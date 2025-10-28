@@ -1,0 +1,153 @@
+{%extends "base.html"%}
+
+{% block titulo %}Registrate{%endblock%} 
+{%block titulo2 %} 
+    <div class="p-5 text-center bg-dark text-white mb-5 rounded-bottom-4 shadow-lg">
+        <h1 class="display-4 fw-light">Crea tu Perfil</h1>
+        <p class="lead">Comparte tus intereses y conéctate con la comunidad de exploradores.</p>
+    </div>
+{%endblock%}
+
+{%block contenido %}
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <div class="card shadow-lg rounded-4 border-0">
+                    <div class="card-header card-header-acento rounded-top-4">
+                        <h2 class="card-title text-center fw-bold color-acento py-2">
+                            Nuevo Registro de Usuario
+                        </h2>
+                    </div>
+                    <div class="card-body p-4 p-md-5">
+                        <div class="container mt-4">
+                            {% with messages = get_flashed_messages(with_categories=true) %}
+                                {% if messages %}
+                                    {% for category, message in messages %}
+                                        <div class="alert alert-{{ 'danger' if category == 'error' else 'danger' }} alert-dismissible fade show" role="alert">
+                                            {{ message }}
+                                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                        </div>
+                                    {% endfor %}
+                                {% endif %}
+                            {% endwith %}
+                        </div>
+                        <form id="registrationForm" method = "post" action="/registrame">
+                            <h5 class="mb-3 text-secondary border-bottom pb-2">Información de Acceso</h5>
+                            <div class="row mb-4">
+                                <!-- Nombre Completo -->
+                                <div class="col-md-6 mb-3">
+                                    <label for="nombreCompleto" class="form-label fw-semibold">Nombre Completo</label>
+                                    <!-- VALIDACIÓN: max-length -->
+                                    <input type="text" class="form-control rounded-pill" 
+                                        id="nombreCompleto" name="nombreCompleto" required minlength= "3" maxlength="100" 
+                                        value = "{{ request.form.get("nombreCompleto", '')}}">
+                                   
+                                    
+                                </div>
+                                <!-- Correo Electrónico -->
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label fw-semibold">Correo Electrónico</label>
+                                    <!-- VALIDACIÓN: type="email" y pattern para un formato básico -->
+                                    <input type="email" class="form-control rounded-pill" id="email" name="email" required 
+                                                    placeholder="ejemplo@correo.com" 
+                                                    pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" 
+                                                    value = "{{ request.form.get("email", '')}}">
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-4">
+                                <!-- Contraseña -->
+                                <div class="col-md-6 mb-3">
+                                    <label for="password" class="form-label fw-semibold">Contraseña</label>
+                                    <!-- VALIDACIÓN: min-length y pattern para robustez -->
+                                    <input type="password" class="form-control rounded-pill" id="password" name="password" required minlength="8" 
+                                           aria-describedby="passwordHelp" 
+                                           pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                                           value = "{{ request.form.get("password", '')}}"
+                                           title="Debe contener al menos un número, una mayúscula y una minúscula, y al menos 8 caracteres.">
+                                    <div id="passwordHelp" class="form-text">Mínimo 8 caracteres, incluye mayúsculas, minúsculas y números.</div>
+                                </div>
+                                <!-- Confirmar Contraseña -->
+                                <div class="col-md-6 mb-3">
+                                    <label for="confirmPassword" class="form-label fw-semibold">Confirmar Contraseña</label>
+                                    <input type="password" class="form-control rounded-pill" id="confirmPassword" 
+                                        name="confirmPassword" required minlength="8"
+                                        value = "{{ request.form.get("confirmPassword", '')}}">
+                                </div>
+                            </div>
+
+        <!-- SECCIÓN DE PERFIL -->
+                            <h5 class="mt-4 mb-3 text-secondary border-bottom pb-2">Datos de Perfil</h5>
+                            
+                            <div class="row mb-4">
+                                <!-- Fecha de Nacimiento -->
+                                <div class="col-md-6 mb-3">
+                                    <label for="fechaNacimiento" class="form-label fw-semibold">Fecha de Nacimiento</label>
+                                    <!-- VALIDACIÓN: required y type="date" -->
+                                    <input type="date" class="form-control rounded-pill" id="fechaNacimiento" 
+                                                name="fechaNacimiento" required
+                                                value = "{{ request.form.get("fechaNacimiento", '')}}">
+                                    <div id="edadHelp" class="form-text text-danger d-none">Debes ser mayor de 18 años para registrarte.</div>
+                                </div>
+                                <!-- Género (Select) -->
+                                <div class="col-md-6 mb-3">
+                                    <label for="genero" class="form-label fw-semibold">Género</label>
+                                    <!-- VALIDACIÓN: required -->
+                                    <select class="form-select rounded-pill" id="genero" name="genero" required>
+                                        <option value="" disabled selected>Selecciona una opción</option>
+                                        <option value="femenino" {% if request.form.get("genero") == "femenino" %}selected{% endif %}>Femenino</option>
+                                        <option value="masculino" {% if request.form.get("genero") == "masculino" %}selected{% endif %}>Masculino</option>
+                                        <option value="otro" {% if request.form.get("genero") == "otro" %}selected{% endif %}>Otro</option>
+                                        <option value="prefer_not_say" {% if request.form.get("genero") == "prefer_not_say" %}selected{% endif %}>Prefiero no decirlo</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Biografía / Intereses -->
+                            <div class="mb-4">
+                                <label for="biografia" class="form-label fw-semibold">Biografía / Intereses (Máx. 200 caracteres)</label>
+                                <!-- VALIDACIÓN: maxlength -->
+                                <textarea class="form-control rounded-4" id="biografia" name="biografia" 
+                                        rows="3" maxlength="200" 
+                                        placeholder="Ej: Me apasionan los autos clásicos y la arquitectura antigua."
+                                        value = "{{ request.form.get("biografia", '')}}"></textarea>
+                            </div>
+                            
+                            <!-- Notificaciones y Términos -->
+                            <h5 class="mt-4 mb-3 text-secondary border-bottom pb-2">Preferencias y Legal</h5>
+
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" {% if request.form.get("checkNotificaciones") == "on" %}checked{% endif %} id="checkNotificaciones" name="checkNotificaciones" >
+                                <label class="form-check-label" for="checkNotificaciones">
+                                    Deseo recibir notificaciones por correo sobre nuevas colecciones.
+                                </label>
+                            </div>
+                            
+                            <div class="form-check mb-4">
+                                <!-- VALIDACIÓN: required -->
+                                <input class="form-check-input" type="checkbox" {% if request.form.get("checkTerminos") == "on" %}checked{% endif %} id="checkTerminos" name="checkTerminos" required>
+                                <label class="form-check-label" for="checkTerminos">
+                                    Acepto los <a href="#" class="color-acento text-decoration-none">Términos y Condiciones</a>.
+                                </label>
+                            </div>
+
+                            <!-- Botón de Registro -->
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-acento text-white btn-lg rounded-pill shadow-sm fw-bold">
+                                    Crear Cuenta
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <!-- Mensaje de confirmación (oculto) -->
+                         <div id="mensajeConfirmacion" class="mt-4 alert alert-success d-none" role="alert">
+                            <i class="bi bi-check-circle-fill me-2"></i> ¡Registro exitoso! Tu perfil ha sido creado.
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{%endblock%}
